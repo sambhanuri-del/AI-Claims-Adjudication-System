@@ -1,0 +1,4 @@
+Synthetic medical bill
+ITEM|CBC|Complete blood count|50000
+ITEM|CBC|Complete blood count|50000
+ITEM|PHYSIO|Physiotherapy session|1100

@@ -1,0 +1,3 @@
+Synthetic medical bill
+ITEM|CBC|Complete blood count|1900
+ITEM|XRAY|Chest radiograph|1200

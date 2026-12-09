@@ -1,0 +1,4 @@
+Synthetic insurance policy
+CLAUSE|CBC|COVERED|Section 2.1. Diagnostic blood tests are covered.
+CLAUSE|XRAY|COVERED|Section 2.2. Diagnostic X-rays are covered.
+CLAUSE|PHYSIO|EXCLUDED|Section 4.3. Outpatient physiotherapy is excluded from this plan.
