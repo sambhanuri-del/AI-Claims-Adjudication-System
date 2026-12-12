@@ -3,69 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101e2b">
   <title>Claims Audit | Review Console</title>
-  <link rel="stylesheet" href="/styles.css">
-  <script src="/app.js" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=bill-items-1">
+  <link rel="stylesheet" href="/auth.css?v=1">
+  <script src="/auth.js?v=1" defer></script>
+  <script src="/app.js?v=auth-1" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="shell topbar-inner">
-      <div class="brand"><span class="brand-mark" aria-hidden="true">+</span> Claims Audit</div>
-      <span class="workspace">EY Capstone · Demo workspace</span>
-    </div>
-  </header>
+  <header><div class="shell header-inner">
+    <a class="brand" href="/"><span aria-hidden="true">+</span> ClaimCheck</a>
+    <nav aria-label="Main navigation"><a href="/" aria-current="page">Analyze</a><a href="/history.html">History</a><form id="logout-form" class="logout-form" action="/auth/logout" method="post"><button type="submit" class="logout-button">Log out</button><span role="status" class="feedback"></span></form></nav>
+  </div></header>
   <main class="shell">
     <section class="intro">
-      <div>
-        <h1>Claims review console</h1>
-        <p>Screen billing anomalies, review policy evidence, and record an audit decision.</p>
-      </div>
-      <a class="button secondary" href="#submission">Submit a claim</a>
+      <h1>Check a healthcare claim</h1>
+      <p>Compare your medical bill with your insurance policy and see what may need a closer look.</p>
     </section>
-    <section class="metrics" aria-label="Recent claim metrics">
-      <div><span>Recent claims</span><strong id="count">—</strong></div>
-      <div><span>Awaiting decision</span><strong id="pending">—</strong></div>
-      <div><span>High risk</span><strong id="high">—</strong></div>
-      <div><span>Decisions recorded</span><strong id="completed">—</strong></div>
-    </section>
-    <div class="grid">
-      <section class="panel" id="submission">
-        <h2>New claim</h2>
-        <p class="muted">Use synthetic data. Upload tagged TXT or text-based PDF documents, up to 2 MB each.</p>
-        <div class="samples">
-          <button class="button secondary" type="button" data-sample="flagged">Load flagged sample</button>
-          <button class="button secondary" type="button" data-sample="clean">Load clean sample</button>
-        </div>
-        <form id="claim-form">
-          <div class="fields">
-            <label>Claim reference<input name="reference" required maxlength="80" placeholder="CLM-1001"></label>
-            <label>Declared amount (INR)<input name="amount" required inputmode="decimal" pattern="[0-9]{1,12}(\.[0-9]{1,2})?" placeholder="0.00"></label>
+    <section class="card upload" aria-labelledby="upload-title">
+      <h2 id="upload-title">Upload your documents</h2>
+      <p class="muted">Choose a text-based PDF or TXT file, up to 2 MB per document.</p>
+      <form id="claim-form">
+        <div class="files">
+          <div class="file-field">
+            <label for="bill">Medical bill</label>
+            <input id="bill" name="bill" type="file" accept=".txt,.pdf" required>
           </div>
-          <label>Provider<input name="provider" required maxlength="120" placeholder="Hospital or clinic name"></label>
-          <label>Medical bill<input name="bill" type="file" accept=".txt,.pdf" required></label>
-          <label>Insurance policy<input name="policy" type="file" accept=".txt,.pdf" required></label>
-          <label class="checkbox" id="ai-option" hidden><input name="useAi" type="checkbox" value="true"> Request an AI review checklist based on finding categories</label>
-          <button class="button primary" id="submit" type="submit">Run preliminary audit</button>
-          <p id="form-status" class="feedback" role="status"></p>
-        </form>
-      </section>
-      <section class="panel" id="audit" aria-labelledby="audit-title">
-        <h2 id="audit-title">Audit result</h2>
-        <div id="audit-content" class="empty">Run an audit or select a recent claim to see findings and history.</div>
-        <p id="audit-status" class="feedback" role="status"></p>
-      </section>
-      <section class="panel history">
-        <div class="panel-heading"><h2>Recent claims</h2><span class="muted">Latest 100</span></div>
-        <div class="table-scroll">
-          <table>
-            <thead><tr><th scope="col">Reference</th><th scope="col">Provider</th><th scope="col">Amount</th><th scope="col">Risk</th><th scope="col">Status</th></tr></thead>
-            <tbody id="claim-list"><tr><td colspan="5">Loading claims…</td></tr></tbody>
-          </table>
+          <div class="file-field">
+            <label for="policy">Insurance policy</label>
+            <input id="policy" name="policy" type="file" accept=".txt,.pdf" required>
+          </div>
         </div>
-        <p id="list-status" class="feedback" role="status"></p>
-      </section>
-    </div>
+        <div class="hospital-entry">
+          <label for="claim-hospital">Hospital name <span class="muted">(optional)</span></label>
+          <input id="claim-hospital" name="provider" type="text" maxlength="120" placeholder="Enter hospital name" aria-describedby="hospital-name-status">
+          <p id="hospital-name-status" class="feedback muted" role="status"></p>
+        </div>
+        <button id="submit" type="submit">Analyze claim</button>
+        <p class="feedback" id="form-status" role="status"></p>
+      </form>
+    </section>
+    <section class="card report" id="report" aria-label="Claim report" hidden tabindex="-1"></section>
   </main>
 </body>
 </html>

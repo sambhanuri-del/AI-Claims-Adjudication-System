@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimCheck | History</title>
+  <link rel="stylesheet" href="/styles.css?v=history-delete-1">
+  <link rel="stylesheet" href="/auth.css?v=1">
+  <script src="/auth.js?v=1" defer></script>
+  <script src="/app.js?v=auth-1" defer></script>
+</head>
+<body>
+  <header><div class="shell header-inner">
+    <a class="brand" href="/"><span aria-hidden="true">+</span> ClaimCheck</a>
+    <nav aria-label="Main navigation"><a href="/">Analyze</a><a href="/history.html" aria-current="page">History</a><form id="logout-form" class="logout-form" action="/auth/logout" method="post"><button type="submit" class="logout-button">Log out</button><span role="status" class="feedback"></span></form></nav>
+  </div></header>
+  <main class="shell">
+    <section class="intro"><h1>Analysis history</h1><p>Find a saved claim or review patterns across your reports.</p></section>
+    <section class="card" id="history-list" aria-labelledby="history-heading" hidden>
+      <h2 id="history-heading">Saved reports</h2>
+      <form id="history-filters" class="history-filters">
+        <label for="history-hospital">Hospital<input type="search" name="hospitalName" id="history-hospital" placeholder="Enter hospital name" maxlength="120"></label>
+        <label for="history-from">From<input type="date" name="from" id="history-from"></label>
+        <label for="history-to">To<input type="date" name="to" id="history-to"></label>
+        <label for="history-risk">Risk level<select name="risk" id="history-risk">
+          <option value="">All risk levels</option><option value="LOW">Low</option><option value="MEDIUM">Medium</option><option value="HIGH">High</option>
+        </select></label>
+        <div class="history-filter-actions">
+          <button type="submit">Apply filters</button><button type="reset" class="secondary-button">Clear</button>
+        </div>
+      </form>
+      <p id="result-count" class="muted" role="status"></p>
+      <div class="table-wrap" id="history-table" hidden><table>
+        <thead><tr><th scope="col">Report</th><th scope="col">Hospital</th><th scope="col">Policy period</th><th scope="col">Analyzed</th><th scope="col">Bill amount</th><th scope="col">Risk</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="claim-list"></tbody>
+      </table></div>
+    </section>
+    <p id="history-status" class="feedback" role="status"></p>
+    <section class="card report" id="report" aria-label="Claim report" hidden tabindex="-1"></section>
+    <section class="card history-summary" id="history-summary" aria-label="Report summary" hidden></section>
+      <dialog id="delete-report-dialog" aria-labelledby="delete-report-title" aria-describedby="delete-report-description">
+      <form id="delete-report-form">
+        <h2 id="delete-report-title">Delete report?</h2>
+        <p id="delete-report-description"></p>
+        <p id="delete-report-error" class="feedback error" role="alert"></p>
+        <div class="history-filter-actions">
+          <button id="cancel-delete" type="button" class="secondary-button" autofocus>Cancel</button>
+          <button id="confirm-delete" type="submit" class="danger-button">Delete report</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

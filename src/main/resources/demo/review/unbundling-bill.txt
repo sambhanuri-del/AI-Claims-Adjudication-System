@@ -1,0 +1,19 @@
+Synthetic itemized bill
+Patient name: Fictional Demo Patient
+Hospital: Cedar Bridge Chennai Hospital
+City: Chennai
+Claim type: Cashless
+Procedure: DELIVERY
+Diagnosis: normal delivery
+Admission date: 2026-10-12
+Discharge date: 2026-10-14
+Bill date: 2026-10-14
+Submission date: 2026-10-14
+Grand total: INR 67600
+ITEM|DELIVERY|Normal delivery package|48500
+ITEM|ROOM|Room charges|16000
+ITEM|NURSING|Daily nursing|2400
+ITEM|MED|Medicines|700
+DETAIL|L2|2|room|2026-10-12
+DETAIL|L3|5|daily nursing|2026-10-13
+Actual room rent: 8000

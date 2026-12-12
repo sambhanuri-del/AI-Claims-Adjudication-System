@@ -23,7 +23,9 @@ final class Documents {
                     if (pdf.getNumberOfPages() > 30) {
                         throw new IllegalArgumentException(label + " must have 30 pages or fewer.");
                     }
-                    content = new PDFTextStripper().getText(pdf);
+                    var stripper = new PDFTextStripper();
+                    stripper.setPageEnd("\n\f\n");
+                    content = stripper.getText(pdf);
                 }
             } else {
                 throw new IllegalArgumentException(label + " must be a UTF-8 TXT or text-based PDF.");

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimCheck | Log in</title>
+  <link rel="stylesheet" href="/styles.css?v=auth-1">
+  <link rel="stylesheet" href="/auth.css?v=1">
+  <script src="/auth.js?v=1" defer></script>
+</head>
+<body>
+  <header><div class="shell header-inner">
+    <a class="brand" href="/"><span aria-hidden="true">+</span> ClaimCheck</a>
+  </div></header>
+  <main class="shell auth-main">
+    <section class="card auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">Log in</h1>
+      <p class="muted">Sign in to access ClaimCheck.</p>
+      <form class="auth-form" id="login-form" action="/auth/login" method="post">
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required>
+          
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+            <button type="button" class="show-password" data-password="password" aria-controls="password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          
+        </div>
+        <p id="auth-status" class="feedback auth-status" role="status"></p>
+        <button type="submit" class="auth-submit">Log in</button>
+      </form>
+      <p class="auth-switch">Don’t have an account? <a href="/register.html">Register</a></p>
+      <noscript><p class="error">Enable JavaScript to use this form.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

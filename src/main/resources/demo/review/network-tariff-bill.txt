@@ -1,0 +1,13 @@
+Synthetic itemized bill
+Patient name: Fictional Demo Patient
+Hospital: Lotus Ridge Bengaluru Hosp. Pvt Ltd
+City: Bengaluru
+Claim type: Cashless
+Procedure: XRAY
+Diagnosis: chest evaluation
+Admission date: 2026-05-12
+Discharge date: 2026-05-12
+Bill date: 2026-05-12
+Submission date: 2026-05-12
+Grand total: INR 12000
+ITEM|XRAY|Chest X-ray|12000

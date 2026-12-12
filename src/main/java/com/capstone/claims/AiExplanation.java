@@ -31,15 +31,16 @@ class AiExplanation {
         return !key.isBlank() && !model.isBlank() && endpoint.startsWith("https://");
     }
 
-    String explain(List<ClaimAnalyzer.Finding> findings) {
-        if (!enabled() || findings.isEmpty()) return "";
-        var categories = findings.stream().map(ClaimAnalyzer.Finding::type).distinct().toList();
+    String payload(String reviewedCategories) {
+        return json.writeValueAsString(Map.of("model", model, "messages", List.of(
+                Map.of("role", "system", "content", "Explain in two or three plain-language sentences what the user may want to check, using only these finding categories."
+                        + " Do not infer facts, declare fraud, or decide a claim."),
+                Map.of("role", "user", "content", reviewedCategories))));
+    }
+
+    String send(String payload) {
+        if (!enabled()) return "";
         try {
-            String payload = json.writeValueAsString(Map.of("model", model, "messages", List.of(
-                    Map.of("role", "system", "content",
-                            "Write a short audit checklist based only on these finding categories. "
-                            + "Do not infer facts, diagnose fraud, or make a claim decision."),
-                    Map.of("role", "user", "content", String.join(", ", categories)))));
             var request = HttpRequest.newBuilder(URI.create(endpoint)).timeout(Duration.ofSeconds(8))
                     .header("Authorization", "Bearer " + key).header("Content-Type", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(payload)).build();

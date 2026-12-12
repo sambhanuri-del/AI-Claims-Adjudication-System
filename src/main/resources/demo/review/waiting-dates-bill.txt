@@ -1,0 +1,15 @@
+Synthetic itemized bill
+Patient name: Fictional Demo Patient
+Hospital: Aster Grove Hyderabad Hospital
+City: Hyderabad
+Claim type: Cashless
+Procedure: HERNIA
+Diagnosis: inguinal hernia
+Admission date: 2026-01-15
+Discharge date: 2026-01-16
+Bill date: 2026-01-16
+Submission date: 2026-01-16
+Grand total: INR 55000
+ITEM|HERNIA|Hernia procedure package|55000
+DETAIL|L1|1|procedure|2026-02-02
+Pre-existing: yes

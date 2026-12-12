@@ -1,0 +1,14 @@
+Synthetic demonstration policy
+Policy start: 2026-01-01
+Policy end: 2026-12-31
+Renewal date: 2027-01-01
+Eligible room rent: 5000
+Proportionate categories: room, daily nursing, operating theatre
+Non payable codes: CONS
+Deductible: 500
+Co pay: 10
+Sum insured: 150000
+Procedure sub limit: 90000
+Sub limit code: HERNIA
+CLAUSE|HERNIA|COVERED|Section 2.1. The listed procedure is covered under synthetic terms.
+CLAUSE|PHYSIO|EXCLUDED|Section 4.3. Outpatient physiotherapy is excluded from this plan.

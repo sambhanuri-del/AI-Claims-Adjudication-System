@@ -1,0 +1,24 @@
+.auth-main { display: grid; place-items: start center; padding-block: clamp(28px, 7vw, 68px); }
+.auth-card { width: min(100%, 460px); }
+.auth-card h1 { font-size: clamp(1.85rem, 5vw, 2.5rem); }
+.auth-form { display: grid; gap: 17px; margin-top: 23px; }
+.auth-field { display: grid; gap: 7px; min-width: 0; }
+.auth-field label { font-weight: 650; }
+.auth-field input { width: 100%; min-width: 0; min-height: 44px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fbfa; color: var(--ink); font: inherit; }
+.password-field { display: flex; gap: 7px; min-width: 0; }
+.password-field input { flex: 1; }
+.show-password { background: #e7f3ef; color: var(--ink); min-width: 65px; padding-inline: 9px; font-size: .88rem; }
+.show-password:hover:not(:disabled) { background: #d6eee4; }
+.auth-hint { font-size: .83rem; margin: 0; }
+.auth-status { margin: 0; }
+.auth-submit { width: 100%; }
+.auth-switch { margin: 20px 0 0; text-align: center; }
+.auth-switch a { font-weight: 650; }
+.logout-form { display: flex; align-items: center; margin: 0; }
+.logout-button { background: transparent; color: #d6e8e8; min-height: 36px; padding: 8px 13px; font-size: .92rem; }
+.logout-button:hover:not(:disabled) { background: #285057; color: #fff; }
+
+@media (max-width: 400px) {
+  .header-inner:has(.logout-form) { flex-wrap: wrap; column-gap: 8px; row-gap: 0; padding-block: 6px; }
+  .logout-button { padding-inline: 9px; }
+}

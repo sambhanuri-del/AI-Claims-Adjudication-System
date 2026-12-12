@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClaimCheck | Create account</title>
+  <link rel="stylesheet" href="/styles.css?v=auth-1">
+  <link rel="stylesheet" href="/auth.css?v=1">
+  <script src="/auth.js?v=1" defer></script>
+</head>
+<body>
+  <header><div class="shell header-inner">
+    <a class="brand" href="/"><span aria-hidden="true">+</span> ClaimCheck</a>
+  </div></header>
+  <main class="shell auth-main">
+    <section class="card auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">Create an account</h1>
+      <p class="muted">Create your ClaimCheck account to get started.</p>
+      <form class="auth-form" id="register-form" action="/auth/register" method="post">
+        <div class="auth-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required aria-describedby="username-hint">
+          <p id="username-hint" class="auth-hint muted">3–32 letters, numbers, dots, underscores, or hyphens.</p>
+        </div>
+        <div class="auth-field">
+          <label for="password">Password</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="password-hint">
+            <button type="button" class="show-password" data-password="password" aria-controls="password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <p id="password-hint" class="auth-hint muted">At least 12 characters, including a letter and a number.</p>
+        </div>
+        <div class="auth-field">
+          <label for="confirm-password">Confirm password</label>
+          <div class="password-field">
+            <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" maxlength="72" required>
+            <button type="button" class="show-password" data-password="confirm-password" aria-controls="confirm-password" aria-pressed="false" aria-label="Show confirmation password">Show</button>
+          </div>
+        </div>
+        <p id="auth-status" class="feedback auth-status" role="status"></p>
+        <button type="submit" class="auth-submit">Register</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="/login.html">Log in</a></p>
+      <noscript><p class="error">Enable JavaScript to use this form.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

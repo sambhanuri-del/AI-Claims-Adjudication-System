@@ -18,18 +18,21 @@ class ClaimAnalyzer {
             "PHYSIO", PriceModel.fit(600, 800, 900, 1000, 1100, 1200, 1400));
 
     record Finding(String type, String detail, String evidence, int points) {}
-    record Result(BigDecimal total, int score, List<Finding> findings) {}
+    record Item(String description, BigDecimal amount) {}
+    record Result(BigDecimal total, int score, List<Finding> findings, List<Item> items) {}
     private record Clause(String mode, String evidence) {}
     private record Line(String code, BigDecimal amount) {}
 
     Result analyze(String bill, String policy, BigDecimal declared) {
-        Map<String, Clause> clauses = readPolicy(policy);
+        Map<String, Clause> clauses = readPolicy(ClaimText.policyRows(policy));
+        if (declared == null) declared = ClaimText.declaredTotal(bill);
         List<Finding> findings = new ArrayList<>();
+        List<Item> extracted = new ArrayList<>();
         Set<Line> seen = new HashSet<>();
         Set<String> billedCodes = new HashSet<>();
         BigDecimal total = BigDecimal.ZERO;
         int items = 0;
-        for (String row : bill.lines().map(String::strip).toList()) {
+        for (String row : ClaimText.billRows(bill).lines().map(String::strip).toList()) {
             if (!row.startsWith("ITEM|")) continue;
             if (++items > 50) throw new IllegalArgumentException("The bill may contain up to 50 items.");
             String[] fields = row.split("\\|", -1);
@@ -38,6 +41,7 @@ class ClaimAnalyzer {
             }
             String code = code(fields[1]);
             BigDecimal amount = money(fields[3]);
+            extracted.add(new Item(fields[2].strip(), amount));
             total = total.add(amount);
             if (!seen.add(new Line(code, amount))) {
                 findings.add(new Finding("Possible duplicate", code + " repeats at the same price.", row, 25));
@@ -54,30 +58,33 @@ class ClaimAnalyzer {
                         "No synthetic benchmark is available for " + code + ".", row, 0));
             }
             if (billedCodes.add(code)) {
-                addCoverageFinding(code, clauses.get(code), findings);
+                addCoverageFinding(fields[2].strip(), clauses.get(code), findings);
             }
         }
         if (items == 0) {
-            throw new IllegalArgumentException("No bill items were found. Use ITEM|CODE|Description|Amount.");
+            throw new IllegalArgumentException("No bill items were found. Upload an itemized, text-based bill with a description and INR amount on each line.");
         }
-        if (total.compareTo(declared) != 0) {
+        if (total.precision() > 14) {
+            throw new IllegalArgumentException("The sum of the bill items exceeds the supported amount.");
+        }
+        if (declared != null && total.compareTo(declared) != 0) {
             findings.add(new Finding("Total mismatch", "Declared amount differs from the sum of the bill items.",
                     "Declared ₹" + declared + " · Bill items ₹" + total, 25));
         }
         int score = Math.min(100, findings.stream().mapToInt(Finding::points).sum());
-        return new Result(total, score, List.copyOf(findings));
+        return new Result(total, score, List.copyOf(findings), List.copyOf(extracted));
     }
 
-    private void addCoverageFinding(String code, Clause clause, List<Finding> findings) {
+    private void addCoverageFinding(String description, Clause clause, List<Finding> findings) {
         if (clause == null) {
-            findings.add(new Finding("Coverage unclear", "No tagged policy clause matched " + code + ".", "", 15));
+            findings.add(new Finding("Coverage unclear", "No clear policy clause matched " + description + ".", "", 15));
             return;
         }
         switch (clause.mode()) {
             case "EXCLUDED" -> findings.add(new Finding("Potential exclusion",
-                    "The sample policy marks " + code + " as excluded.", clause.evidence(), 40));
+                    "The uploaded policy appears to exclude " + description + ".", clause.evidence(), 40));
             case "CONDITIONAL" -> findings.add(new Finding("Condition requires verification",
-                    "Verify that the policy condition for " + code + " was met.", clause.evidence(), 20));
+                    "Verify that the policy condition for " + description + " was met.", clause.evidence(), 20));
             default -> { /* Explicit coverage adds no risk points. */ }
         }
     }
@@ -96,7 +103,6 @@ class ClaimAnalyzer {
                 throw new IllegalArgumentException("The policy has multiple clauses for " + code + ".");
             }
         }
-        if (clauses.isEmpty()) throw new IllegalArgumentException("No tagged clauses were found in the policy.");
         return clauses;
     }
 

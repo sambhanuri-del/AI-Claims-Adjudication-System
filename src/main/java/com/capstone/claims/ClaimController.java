@@ -1,13 +1,14 @@
 package com.capstone.claims;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.server.ResponseStatusException;
 
 @RestController
@@ -15,12 +16,12 @@ import org.springframework.web.server.ResponseStatusException;
 class ClaimController {
     record Decision(ClaimStatus status, String note) {}
 
-    private final ClaimAnalyzer analyzer;
+    private final ReviewService reviews;
     private final ClaimService service;
     private final AiExplanation ai;
 
-    ClaimController(ClaimAnalyzer analyzer, ClaimService service, AiExplanation ai) {
-        this.analyzer = analyzer;
+    ClaimController(ReviewService reviews, ClaimService service, AiExplanation ai) {
+        this.reviews = reviews;
         this.service = service;
         this.ai = ai;
     }
@@ -35,18 +36,31 @@ class ClaimController {
         return service.get(id);
     }
 
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void delete(@PathVariable long id) {
+        reviews.delete(id);
+    }
+
+    @PostMapping("/bill-hospital")
+    Map<String, String> billHospital(@RequestParam MultipartFile bill) {
+        return Map.of("hospital", ClaimText.hospitalName(Documents.read(bill, "Bill")));
+    }
+
     @PostMapping("/submit")
     @ResponseStatus(HttpStatus.CREATED)
-    ClaimService.Detail submit(@RequestParam String reference, @RequestParam String provider,
-                               @RequestParam String amount, @RequestParam MultipartFile bill,
+    ClaimService.Detail submit(@RequestParam(required = false) String reference,
+                               @RequestParam(required = false) String provider,
+                               @RequestParam(required = false) String amount, @RequestParam MultipartFile bill,
                                @RequestParam MultipartFile policy,
                                @RequestParam(defaultValue = "false") boolean useAi) {
-        reference = required(reference, "Claim reference", 80);
-        provider = required(provider, "Provider", 120);
-        BigDecimal declared = ClaimAnalyzer.money(amount);
-        var audit = analyzer.analyze(Documents.read(bill, "Bill"), Documents.read(policy, "Policy"), declared);
-        String explanation = useAi ? ai.explain(audit.findings()) : "";
-        return service.create(reference, provider, declared, new ClaimService.StoredAudit(audit, explanation));
+        reference = reference == null ? "CLM-" + UUID.randomUUID().toString().substring(0, 8)
+                : required(reference, "Claim reference", 80);
+        String billText = Documents.read(bill, "Bill");
+        if (provider == null || provider.isBlank()) provider = ClaimText.hospitalName(billText);
+        provider = provider.isBlank() ? "Uploaded bill" : required(provider, "Hospital name", 120);
+        var declared = amount == null ? null : ClaimAnalyzer.money(amount);
+        return reviews.submit(reference, provider, declared, billText, Documents.read(policy, "Policy"));
     }
 
     @GetMapping("/configuration")
@@ -69,6 +83,12 @@ class ClaimController {
 
 @RestControllerAdvice
 class ApiErrors {
+    @ExceptionHandler(MissingServletRequestPartException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    Map<String, String> missingDocument() {
+        return Map.of("message", "Upload both a medical bill and an insurance policy before analyzing.");
+    }
+
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     Map<String, String> invalid(IllegalArgumentException ex) {

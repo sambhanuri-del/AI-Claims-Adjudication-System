@@ -3,13 +3,13 @@ param([switch]$NoBrowser)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $dashboard = 'http://127.0.0.1:8080'
-$jar = Join-Path $PSScriptRoot 'target\claims-audit-1.0.0.jar'
+$jar = Join-Path $PSScriptRoot 'target\claims-audit-1.0.0-app.jar'
 $server = $null
 
 function Test-Dashboard {
     try {
-        $page = Invoke-WebRequest -UseBasicParsing -Uri $dashboard -TimeoutSec 2
-        return $page.StatusCode -eq 200 -and $page.Content.Contains('<title>Claims Audit | Review Console</title>')
+        $page = Invoke-WebRequest -UseBasicParsing -Uri "$dashboard/login.html" -TimeoutSec 2
+        return $page.StatusCode -eq 200 -and $page.Content.Contains('<title>ClaimCheck | Log in</title>')
     } catch {
         return $false
     }

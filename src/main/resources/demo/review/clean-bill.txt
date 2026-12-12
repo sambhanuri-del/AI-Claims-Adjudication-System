@@ -1,0 +1,13 @@
+Synthetic itemized bill
+Patient name: Fictional Demo Patient
+Hospital: Aster Grove Hyderabad Hospital
+City: Hyderabad
+Claim type: Cashless
+Procedure: CBC
+Diagnosis: diagnostic blood test
+Admission date: 2026-05-12
+Discharge date: 2026-05-12
+Bill date: 2026-05-12
+Submission date: 2026-05-12
+Grand total: INR 2000
+ITEM|CBC|Complete blood count|2000

@@ -1,0 +1,16 @@
+Synthetic itemized bill
+Patient name: Fictional Demo Patient
+Hospital: Pearl Grove Mumbai Hospital
+City: Mumbai
+Claim type: Cashless
+Procedure: MRI
+Diagnosis: diagnostic imaging
+Admission date: 2026-05-12
+Discharge date: 2026-05-12
+Bill date: 2026-05-12
+Submission date: 2026-05-12
+Grand total: INR 10000
+ITEM|MRI|MRI examination|9500
+Taxable amount: 9500
+GST rate: 5
+GST amount: 300
